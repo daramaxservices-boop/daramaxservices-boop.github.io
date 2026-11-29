@@ -48,7 +48,7 @@
     <nav class="main-nav" aria-label="Main navigation">
       <a href="../index.html">Home</a>
       <a href="../index.html#about">About Us</a>
-      <a href="../index.html#services" class="active">Services</a>
+      <a href="index.html" class="active">Services</a>
       <a href="../projects/index.html">Projects</a>
       <a href="../index.html#reviews">Testimonials</a>
       <a href="../contact/index.html">Contact</a>
@@ -74,6 +74,8 @@
   <div class="container prose">
     <h2>All Our Services</h2>
     <p>Daramax Services is a general construction company — one in-house team for every trade below, residential, commercial and industrial, across Ontario.</p>
+    <p><input id="service-search" type="search" placeholder="Search our services — try &quot;fence&quot; or &quot;kitchen&quot;" aria-label="Search our services" style="width:100%;max-width:520px;padding:10px 12px;font-size:1rem;"></p>
+    <p id="service-search-none" hidden>No service matches that search — try another word, or call us at <a href="tel:+14164778561">416-477-8561</a>.</p>
     <div class="grid-2">
       <div>
         <h3>Interior</h3>
@@ -126,14 +128,25 @@
         </ul>
         <p>Restoration is for buildings, government institutions, factories, schools, churches and daycares — interior and exterior, including old buildings that need to be restored.</p>
       </div>
+      <div>
+        <h3>Support — from first call to final walkthrough</h3>
+        <ul class="checklist">
+          <li>Project management</li>
+          <li>Estimating &amp; budgeting</li>
+          <li>Design-build</li>
+          <li>Permits &amp; drawings — architectural, interior design, structural, MEP (Mechanical, Electrical, Plumbing)</li>
+        </ul>
+      </div>
     </div>
-    <h3>Support — from first call to final walkthrough</h3>
-    <ul class="checklist">
-      <li>Project management</li>
-      <li>Estimating &amp; budgeting</li>
-      <li>Design-build</li>
-      <li>Permits &amp; drawings — architectural, interior design, structural, MEP (Mechanical, Electrical, Plumbing)</li>
-    </ul>
+    <h3>Who we work for</h3>
+    <p>Find the right service for your property:</p>
+    <div class="related">
+      <a href="../home-renovation-toronto/index.html">Homes<small>Kitchens, baths, basements &amp; full renovations</small></a>
+      <a href="../commercial-renovation-toronto/index.html">Businesses<small>Offices, retail &amp; occupied job sites</small></a>
+      <a href="../residential-commercial-industrial-properties/index.html">Industrial<small>Factories, warehouses &amp; facilities</small></a>
+      <a href="../property-management-renovation/index.html">Property Managers<small>Unit turnovers &amp; common areas</small></a>
+      <a href="../hotel-motel-renovation-toronto/index.html">Hotels &amp; Motels<small>Guest rooms, lobbies &amp; phased work</small></a>
+    </div>
   </div>
 </section>
 
@@ -327,6 +340,30 @@
   });
   var active = document.querySelector('.filter-pill.active');
   if (active) apply(active.getAttribute('data-filter'));
+})();
+/* Service search: filter the All Our Services lists as you type. */
+(function () {
+  var box = document.getElementById('service-search');
+  if (!box) return;
+  var section = box.closest('section');
+  var none = document.getElementById('service-search-none');
+  box.addEventListener('input', function () {
+    var q = box.value.trim().toLowerCase();
+    var any = false;
+    section.querySelectorAll('ul.checklist li').forEach(function (li) {
+      var show = !q || li.textContent.toLowerCase().indexOf(q) !== -1;
+      li.style.display = show ? '' : 'none';
+      if (show) any = true;
+    });
+    section.querySelectorAll('div.grid-2 > div').forEach(function (group) {
+      var visible = false;
+      group.querySelectorAll('ul.checklist li').forEach(function (li) {
+        if (li.style.display !== 'none') visible = true;
+      });
+      group.style.display = (visible || !q) ? '' : 'none';
+    });
+    if (none) none.hidden = any;
+  });
 })();
 </script>
 
