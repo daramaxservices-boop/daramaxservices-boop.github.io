@@ -11,6 +11,7 @@
   <url><loc>https://daramaxservices.ca/design-consultation-and-support/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://daramaxservices.ca/project-management-and-site-planning/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://daramaxservices.ca/commercial-renovation-toronto/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://daramaxservices.ca/restoration-contractor-toronto/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://daramaxservices.ca/hotel-motel-renovation-toronto/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://daramaxservices.ca/property-management-renovation/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://daramaxservices.ca/home-renovation-toronto/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
@@ -20,10 +21,10 @@
   <url><loc>https://daramaxservices.ca/renovation-contractor-mississauga/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://daramaxservices.ca/renovation-contractor-vaughan/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://daramaxservices.ca/renovation-contractor-markham/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://daramaxservices.ca/renovation-contractor-london/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://daramaxservices.ca/renovation-contractor-windsor/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://daramaxservices.ca/safety/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://daramaxservices.ca/projects/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://daramaxservices.ca/contact/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url>
-    <loc>https://daramaxservices-boop.github.io/terms-and-conditions/</loc>
-  </url>
+  <url><loc>https://daramaxservices.ca/terms-and-conditions/</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
 </urlset>
