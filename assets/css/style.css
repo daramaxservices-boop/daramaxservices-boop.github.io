@@ -166,8 +166,8 @@ h3{font-size:1.15rem;margin-bottom:8px}
 .quote-form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
 .quote-form label{display:block;font-weight:700;font-size:.92rem;margin:14px 0 6px;color:var(--ink)}
 .quote-form label:first-of-type{margin-top:0}
-.quote-form input,.quote-form textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-size:1rem;font-family:inherit;background:var(--bg);color:var(--ink)}
-.quote-form input:focus,.quote-form textarea:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.quote-form input,.quote-form select,.quote-form textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-size:1rem;font-family:inherit;background:var(--bg);color:var(--ink)}
+.quote-form input:focus,.quote-form select:focus,.quote-form textarea:focus{outline:2px solid var(--blue);border-color:var(--blue)}
 .quote-form textarea{min-height:120px;resize:vertical}
 .quote-form .btn{width:100%;margin-top:18px;font-size:1.05rem}
 .quote-alt h3{color:var(--ink);margin:20px 0 6px}
