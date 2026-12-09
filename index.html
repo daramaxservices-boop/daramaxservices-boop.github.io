@@ -474,5 +474,73 @@
 })();
 </script>
 
+<!-- Daramax Services visitor popup — approved by Darawan Dec 9, 2026.
+     Shows once per session, after 10 seconds OR on exit intent (desktop).
+     Mobile: small slide-in, never full screen. Easy close, Esc and outside-click work.
+     Buttons: GET MY FREE QUOTE goes to the quote form; See Our Work goes to Projects. -->
+<style>
+  #daramax-popup-overlay { display:none; position:fixed; inset:0; background:rgba(10,25,45,.55); z-index:9998; }
+  #daramax-popup-overlay.daramax-show { display:block; }
+  #daramax-popup { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); width:88%; max-width:400px; background:#fff; border-radius:14px; box-shadow:0 18px 50px rgba(0,0,0,.35); padding:20px 20px 18px; text-align:center; z-index:9999; font-family:inherit; }
+  #daramax-popup .daramax-close { position:absolute; top:10px; right:12px; border:none; background:none; font-size:22px; line-height:1; color:#999; cursor:pointer; }
+  #daramax-popup .daramax-logo { width:150px; max-width:70%; height:auto; display:block; margin:0 auto 4px; }
+  #daramax-popup .daramax-kicker { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#0C5AA7; font-weight:800; margin-top:8px; }
+  #daramax-popup h2 { margin:10px 0 0; font-size:23px; font-weight:800; line-height:1.25; color:#111; }
+  #daramax-popup .daramax-promise { margin-top:9px; font-size:15px; line-height:1.5; color:#333; }
+  #daramax-popup .daramax-question { margin-top:9px; font-size:14px; line-height:1.55; color:#444; }
+  #daramax-popup .daramax-proof { margin-top:12px; font-size:13px; color:#333; }
+  #daramax-popup .daramax-proof .daramax-stars { color:#f5a623; }
+  #daramax-popup .daramax-btns { margin-top:16px; display:flex; flex-direction:column; gap:9px; }
+  #daramax-popup .daramax-btn-primary { background:#0C5AA7; color:#fff; font-size:15px; font-weight:800; border-radius:8px; padding:12px; text-decoration:none; display:block; }
+  #daramax-popup .daramax-btn-secondary { border:1.5px solid #0C5AA7; color:#0C5AA7; font-size:14px; font-weight:700; border-radius:8px; padding:10px; text-decoration:none; display:block; }
+  #daramax-popup .daramax-note { margin-top:11px; font-size:11.5px; color:#888; }
+  @media (max-width: 600px) {
+    #daramax-popup { width:92%; max-width:360px; padding:18px 16px 16px; }
+    #daramax-popup h2 { font-size:21px; }
+  }
+</style>
+<div id="daramax-popup-overlay" aria-hidden="true">
+  <div id="daramax-popup" role="dialog" aria-modal="true" aria-labelledby="daramax-popup-title">
+    <button class="daramax-close" type="button" aria-label="Close" onclick="daramaxClosePopup()">&times;</button>
+    <img class="daramax-logo" src="/images/logo.jpg" alt="Daramax Services logo">
+    <div class="daramax-kicker">Daramax Services &middot; Since 2009</div>
+    <h2 id="daramax-popup-title">Contractor ghosted you?</h2>
+    <div class="daramax-promise">Your dream home, without the nightmare.</div>
+    <div class="daramax-question">Ready to renovate, remodel or restore without the headache?</div>
+    <div class="daramax-proof"><span class="daramax-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 1,500+ projects. 5 stars. Done right.</div>
+    <div class="daramax-btns">
+      <a class="daramax-btn-primary" href="/contact/#quote-form">GET MY FREE QUOTE</a>
+      <a class="daramax-btn-secondary" href="/projects/">See Our Work &amp; Testimonials</a>
+    </div>
+    <div class="daramax-note">No obligation. We reply within 1 business hour.</div>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = 'daramax_popup_seen';
+  var shown = false;
+  function showPopup() {
+    if (shown) return;
+    try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
+    shown = true;
+    var overlay = document.getElementById('daramax-popup-overlay');
+    if (overlay) { overlay.classList.add('daramax-show'); overlay.setAttribute('aria-hidden', 'false'); }
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+  }
+  window.daramaxClosePopup = function () {
+    var overlay = document.getElementById('daramax-popup-overlay');
+    if (overlay) { overlay.classList.remove('daramax-show'); overlay.setAttribute('aria-hidden', 'true'); }
+  };
+  var overlay = document.getElementById('daramax-popup-overlay');
+  if (overlay) { overlay.addEventListener('click', function (e) { if (e.target === overlay) window.daramaxClosePopup(); }); }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') window.daramaxClosePopup(); });
+  // Timed: show after 10 seconds.
+  setTimeout(showPopup, 10000);
+  // Exit intent (desktop only): mouse leaving toward the top of the window.
+  document.addEventListener('mouseout', function (e) {
+    if (!e.relatedTarget && e.clientY <= 8) showPopup();
+  });
+})();
+</script>
 </body>
 </html>
