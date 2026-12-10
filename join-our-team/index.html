@@ -133,6 +133,12 @@
     </div>
     <p style="margin-top:20px">Don't see your trade listed? Apply anyway — we're always looking for good people.</p>
 
+    <h2>Become Part of Daramax</h2>
+    <p class="lead">Do you want to be part of Daramax? We are growing — expanding our reach and our company, with teams and groups under Daramax. Whether you are a contractor, a builder, a real estate agent or an investor, there is a place for you with us.</p>
+    <p>Daramax leads every project and is in charge from start to finish. Contractors and builders work on our projects with us, under Daramax. Associates are not subcontractors — they join Daramax and work under Daramax supervision as part of our team. Real estate agents and investors can also be part of how we grow.</p>
+    <p>We are building something bigger. As Daramax grows, we hope to welcome shareholders in the future.</p>
+    <p>If you want to be part of Daramax, fill in the form below and tell us about yourself or your company.</p>
+
     <div class="cta-band">
       <h2>Ready to Apply?</h2>
       <p>Fill in the form below — it takes about a minute.</p>
@@ -154,12 +160,23 @@
   <div class="container">
     <p class="eyebrow" style="color:var(--blue)">Apply to Join Our Team</p>
     <h2>Send Your Application</h2>
-    <p class="lead">Tell us about yourself and your trade — we'll get back to you.</p>
+    <p class="lead">Thanks for reaching out to the Daramax Services team. Tell us about yourself and your trade — we'll get back to you.</p>
     <div class="quote-grid" style="margin-top:28px">
       <form class="quote-form" action="https://formsubmit.co/daramax@daramaxservices.ca" method="POST">
-        <input type="hidden" name="_subject" value="New job application - Daramax Services website">
+        <input type="hidden" name="_subject" value="New application - Daramax Services website">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_template" value="table">
+        <label for="a-applying-for">What are you applying for? *</label>
+        <select id="a-applying-for" name="applying_for" required>
+          <option value="" disabled selected>Select one</option>
+          <option>Join the Daramax team (worker / tradesperson)</option>
+          <option>Become part of Daramax (contractor / builder)</option>
+          <option>Become part of Daramax (real estate agent)</option>
+          <option>Become part of Daramax (investor)</option>
+          <option>Become part of Daramax (other)</option>
+        </select>
+        <label for="a-company">Company name (only if applying as a company)</label>
+        <input id="a-company" name="company" type="text" autocomplete="organization">
         <label for="a-name">Full name *</label>
         <input id="a-name" name="name" type="text" required autocomplete="name">
         <label for="a-phone">Phone number *</label>
@@ -174,6 +191,8 @@
           <option>Painter</option>
           <option>Drywaller</option>
           <option>Tiler</option>
+          <option>Real Estate Agent</option>
+          <option>Investor</option>
           <option>Other</option>
         </select>
         <label for="a-experience">Years of experience *</label>
@@ -185,7 +204,7 @@
           <option>5-10 years</option>
           <option>10+ years</option>
         </select>
-        <label for="a-msg">Tell us about your experience...</label>
+        <label for="a-msg">Tell us about yourself or your company...</label>
         <textarea id="a-msg" name="message"></textarea>
         <button class="btn" type="submit">Send Application</button>
       </form>
@@ -226,7 +245,7 @@
       </div>
       <div>
         <h4>Our Partner</h4>
-        <div class="partner-card"><img src="../images/junk-removal.jpg" alt="Daramax Junk Removal logo"></div>
+        <div class="partner-card"><img loading="lazy" src="../images/junk-removal.jpg" alt="Daramax Junk Removal logo"></div>
       </div>
     </div>
     <div class="footer-bottom">
